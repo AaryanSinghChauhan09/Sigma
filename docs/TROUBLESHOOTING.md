@@ -1,5 +1,9 @@
 # SigmaOS Troubleshooting Guide
 
+> Debian-track (trixie) installs use `apt`/`dpkg`, not pacman — see
+> `SigmaOS-ISO` `STATUS.md` for the Debian-edition readiness gates and
+> `debian-installer-e2e` for install validation.
+
 ## Installation Issues
 
 ### Disk Partitioning Fails

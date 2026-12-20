@@ -1,5 +1,11 @@
 # SigmaOS Testing Guide
 
+> Fleet-level gates: `make verify` in the `SigmaOS` connector repo and
+> `make debian-audit` for Debian/derivative checks. Per-repo `STATUS.md`
+> files carry Debian-edition readiness checklists; ISO-level validation is
+> the `debian-live-build` and `debian-installer-e2e` workflows in
+> `SigmaOS-ISO`.
+
 ## Unit Tests
 
 All 100 modules have unit tests that verify:
