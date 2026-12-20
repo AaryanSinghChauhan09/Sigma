@@ -12,6 +12,7 @@ governance.
 | Distro | Key Strengths to Adopt |
 |--------|------------------------|
 | **Arch Linux** | Rolling release, pacman binary packages, PKGBUILD packaging format, Arch User Repository (AUR) model, minimal base + user choice, excellent documentation culture |
+| **Debian** | Stable-release discipline, deb822 metadata, apt/dpkg binary packaging, d-i preseed unattended installs, snapshot.debian.org pinning, reprepro/aptly signed archives (`InRelease`), lintian/piuparts/autopkgtest quality gates, point-release + security-suite cadence |
 | **Linux Mint** | Beginner-friendly installer, update manager with safety levels, software manager, desktop polish, LTS-style stability option |
 | **NixOS** | Fully declarative configuration, reproducible builds, atomic upgrades and rollbacks, nix store isolation |
 | **Omarchy** | Opinionated modern desktop defaults, fast setup, curated component repos, Hyprland-based polish, strong "just works" UX |
@@ -31,6 +32,10 @@ governance.
 
 - **From Arch**: binary package format + source-build fallback; a SigmaOS
   `sigma-pkg` tool wrapping pacman-compatible metadata where licensing allows.
+- **From Debian**: `.deb`/deb822 packaging track alongside pacman —
+  `trixie-sigmaos` reprepro overlay, `sigmaos-changelog` emitting
+  `dpkg-parsechangelog`-valid changelogs, lintian/piuparts gates on every
+  component deb (already live in `SigmaOS-pkgs-deb`).
 - **From NixOS**: declarative package sets; SigmaOS packages declared in a
   NixOS-like config (`sigma.nix` style module system already planned).
 - **From FreeBSD/pkg**: signed repository metadata, atomic package installs.
@@ -58,6 +63,10 @@ governance.
 - **From NixOS**: atomic upgrades — new generation boot entry, instant
   rollback to previous generation on failure.
 - **From FreeBSD**: bsdinstall-style slice/partitioning model for disks.
+- **From Debian**: d-i preseed for fully unattended installs (already
+  shipped in `SigmaOS-ISO` `iso/debian-live/config/includes.installer/`),
+  UEFI+BIOS auto-detection, LUKS2 option, guided/manual partitioning,
+  snapshot-pinned point releases.
 
 ### 5. Security
 
