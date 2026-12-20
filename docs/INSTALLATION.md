@@ -14,7 +14,17 @@ This guide provides comprehensive instructions for installing SigmaOS on your sy
 
 ## Installation Methods
 
-### Method 1: Live ISO Installation
+SigmaOS ships two base tracks; pick the image that matches your preference:
+
+- **Arch track** — Hyprland/Wayland flagship, pacman-based. Built by
+  `SigmaOS-ISO` (`scripts/build_archiso.sh`), installed by `sigmaos-install`.
+- **Debian track** — XFCE/X11 stable edition, apt-based (trixie +
+  `trixie-sigmaos` overlay). Built by `SigmaOS-ISO`
+  (`scripts/build_debian_live.sh`), installed by Debian Installer with the
+  preseed at `iso/debian-live/config/includes.installer/preseed.cfg`.
+  Rolling image: the `sigmaos-debian-rolling` GitHub release.
+
+### Method 1: Live ISO Installation (Arch track)
 
 1. Download the SigmaOS ISO (when available)
 2. Write to USB drive:
@@ -26,6 +36,17 @@ This guide provides comprehensive instructions for installing SigmaOS on your sy
    ```bash
    sudo ./install-sigmaos.sh
    ```
+
+### Method 1b: Debian edition installation
+
+1. Download a `sigmaos-debian-*.hybrid.iso` part set from the
+   `sigmaos-debian-rolling` release and reassemble with
+   `scripts/reassemble-iso.sh` in `SigmaOS-ISO`.
+2. Write to USB (`dd` or your favourite writer) and boot — UEFI and BIOS
+   are both supported (iso-hybrid).
+3. The Debian Installer launches with the SigmaOS preseed; answer the
+   remaining prompts (disk, user password) and reboot into the installed
+   system.
 
 ### Method 2: Manual Installation
 

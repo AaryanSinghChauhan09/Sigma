@@ -81,3 +81,20 @@ An ISO is **verified** only when:
 
 Until all four hold, status stays **planned** in
 `docs/FEATURE_INVENTORY.md`.
+
+## Debian edition build (release path)
+
+The Debian trixie image is built by `SigmaOS-ISO`, not by the scripts
+above:
+
+```sh
+git clone https://github.com/AaryanSinghChauhan09/SigmaOS-ISO
+cd SigmaOS-ISO
+scripts/build_debian_live.sh --validate-only   # profile check, any host
+sudo scripts/build_debian_live.sh --build      # needs live-build; CI uses debian:trixie-slim container
+```
+
+CI: `.github/workflows/debian-live-build.yml` builds the hybrid ISO on
+`main`, publishes `sigmaos-debian-rolling`, and (on `workflow_dispatch`)
+runs a double-build SHA-256 reproducibility gate with pinned
+`SOURCE_DATE_EPOCH`.
