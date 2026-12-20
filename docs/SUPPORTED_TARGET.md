@@ -43,5 +43,6 @@ list of tested VM configurations before expanding hardware promises.
 
 - ARM, RISC-V, niche filesystems as defaults
 - Custom compositor (research only — see COMPOSITOR_DECISION.md)
-- Experimental sigpkg as the default package path (pacman/ALPM is the
-  supported path)
+- Experimental sigpkg as the default package path. Package authority is
+  per-track: pacman/ALPM on the Arch flagship, apt/dpkg on the Debian
+  trixie edition (`SigmaOS-pkgs-deb` overlay)

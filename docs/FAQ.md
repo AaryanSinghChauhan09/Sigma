@@ -16,7 +16,10 @@ See the [Installation Guide](INSTALLATION.md) for detailed installation instruct
 
 ### Is SigmaOS bootable?
 
-The infrastructure for a bootable ISO exists, but an actual ISO has not been built and tested yet. This requires an Arch Linux system to build and test.
+Yes — two tracks exist. The Arch-track ISO is built by `SigmaOS-ISO`
+(`scripts/build_archiso.sh`), and the Debian trixie edition is published as
+the rolling `sigmaos-debian-rolling` GitHub release (hybrid BIOS+UEFI,
+d-i preseed installer). See `SigmaOS-ISO` for build and release docs.
 
 ## Technical Questions
 
