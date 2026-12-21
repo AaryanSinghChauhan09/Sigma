@@ -94,20 +94,30 @@ governance.
 - **From Debian/BSD**: maintainer handbook per repo; do-ocracy governance
   already adopted in GOVERNANCE.md docs.
 
-## New Repositories to Create (Next Quota Window)
+## Repo Roadmap Status (updated 2026-12-21)
 
-Priority-ordered component repos still missing vs. the distro survey:
+All ten repos from the original gap list have since landed — keep this as a
+checklist of which distro mechanism each one carries, not as a to-create list:
 
-1. `SigmaOS-pkg-core` — package format, repo metadata, signing
-2. `SigmaOS-installer` — guided + unattended installer
-3. `SigmaOS-rebuild` — declarative config engine (NixOS-like)
-4. `SigmaOS-rollback` — atomic upgrade/rollback manager
-5. `SigmaOS-zfs-integration` — ZFS datasets, snapshots, replication
-6. `SigmaOS-sec-audit` — cross-repo security auditing (OpenBSD-style)
-7. `SigmaOS-dkms` — out-of-tree kernel module builder
-8. `SigmaOS-live-media` — live ISO build pipeline (archiso-style)
-9. `SigmaOS-ports` — source-build ports tree (BSD-style)
-10. `SigmaOS-wiki-hub` — aggregated wiki index across all component repos
+1. ~~`SigmaOS-pkg-core`~~ → landed: package format, repo metadata, signing
+2. ~~`SigmaOS-installer`~~ → landed as a family: `SigmaOS-install`,
+   `SigmaOS-live-installer`, `SigmaOS-installer-config`,
+   `SigmaOS-installation-wizard` (guided + unattended preseed already ships
+   in `SigmaOS-ISO` `iso/debian-live/config/includes.installer/`)
+3. ~~`SigmaOS-rebuild`~~ → landed: declarative config engine (NixOS-like)
+4. ~~`SigmaOS-rollback`~~ → landed: atomic upgrade/rollback manager
+5. ~~`SigmaOS-zfs-integration`~~ → landed: ZFS datasets, snapshots, replication
+6. ~~`SigmaOS-sec-audit`~~ → landed: cross-repo security auditing
+7. ~~`SigmaOS-dkms`~~ → landed: out-of-tree kernel module builder
+8. ~~`SigmaOS-live-media`~~ → landed: live ISO build pipeline (plus
+   `SigmaOS-live-iso`, `SigmaOS-ISO`)
+9. ~~`SigmaOS-ports`~~ → landed: source-build ports tree (BSD-style)
+10. ~~`SigmaOS-wiki-hub`~~ → landed: aggregated wiki index
+
+To find the *current* gaps instead of trusting this stale list, run
+`SigmaOS-meta/scripts/audit_component_fleet.py --github` and read each
+repo's `STATUS.md` §3 "next milestone" — those are the per-component
+authoritative next steps.
 
 ## Rules for This Plan
 
