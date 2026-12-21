@@ -506,13 +506,13 @@ SigmaOS components are designed to interconnect like Omarchy Linux sub-repos:
 5. Component repositories pushed to GitHub
 6. Central wiki consolidated from per-component wikis
 
-### GitHub Quota Management
-- Component repos created as quota allows
-- Local repo creation when quota exhausted
-- Push to GitHub after quota renewal
-- All repos eventually migrate to GitHub
+### Repository Publication
+- All `SigmaOS-*` component repos are public on GitHub (~1,942 repos);
+  creation quota recovered 2026-12-19
+- Remaining unpublished components are tracked as "repository pending
+  publication" in the fleet registry and wikis
 
-## Key Principlines UpholdEd
+## Key Principles Upheld
 
 From the extensive principle list, SigmaOS actively implements:
 
