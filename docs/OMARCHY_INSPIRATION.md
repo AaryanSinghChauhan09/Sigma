@@ -1,5 +1,17 @@
 # SigmaOS — Omarchy (omacom) Inspiration Map
 
+> **Current status (2026-12-21):** every repo in the "missing/to-create"
+> tables below has since landed on GitHub — `SigmaOS-plugin-marketplace`,
+> `-plugin-registry`, `-theme-registry`, `-theme-marketplace`, `-theme-sync`,
+> `-local-ai`, `-speedtest`, `-try`, `-site`, `-site-crt`, `-mac-support`,
+> `-mac-installer`, `-mac-pkgs`, `-maclab`, `-configurator`, `-shell-config`,
+> `-notifications`, `-port-forward`, `-screensaver`, `-amiga-screensaver`,
+> `-audio-tuner`, and the full `oma*` app family. The fork sweep
+> (`upstream-forks/fork_all.sh` + fork-state queue) continues autonomously;
+> live fork/parent state is tracked in `upstream-forks/UPSTREAM_INSPIRATION.md`
+> and `NETWORK_DEDUP.md`. The dated "Fork status" sections below are
+> historical snapshots — read them as progress logs, not current state.
+
 Every repository in `github.com/orgs/omacom/repositories` (93 repos) is mapped
 below to its SigmaOS counterpart and the concrete improvement to apply.
 Pattern source: omacom repo structure (AGENTS.md, CI workflows, registry
@@ -18,7 +30,7 @@ manifests, plugin/theme marketplaces, archiso ISO pipeline, pkgs repo).
 | sddm | SigmaOS-sddm (if present) | Display-manager component packaging |
 | quickshell | SigmaOS-quickshell (if present) | Shell-component packaging |
 
-## Missing SigmaOS repos to create (staged locally)
+## Missing SigmaOS repos to create (staged locally) — ALL LANDED
 
 | omacom repo | Purpose | SigmaOS repo to create |
 |---|---|---|
