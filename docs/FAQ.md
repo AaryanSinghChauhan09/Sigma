@@ -8,7 +8,10 @@ SigmaOS is a sovereign Linux distribution with a comprehensive Rust-based system
 
 ### Is SigmaOS based on Arch Linux?
 
-SigmaOS uses Linux packages and follows a rolling release model, but has its own identity and comprehensive tooling.
+SigmaOS ships on two base tracks: an Arch Linux edition (pacman, Hyprland
+desktop) and a Debian trixie edition (APT, XFCE). Both follow a rolling
+release model and share SigmaOS's own identity and comprehensive tooling —
+see the [Installation Guide](INSTALLATION.md).
 
 ### How do I install SigmaOS?
 
