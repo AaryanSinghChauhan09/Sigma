@@ -220,11 +220,12 @@ Security, Configuration, Troubleshooting, Contributing, Changelog.
 - SigmaOS-zfs-integration — ZFS datasets/snapshots (FreeBSD inspired)
 - SigmaOS-omarchy, SigmaOS-omarchy-pkgs, SigmaOS-omarchy-iso, SigmaOS-omarchy-ui — core Omarchy-pattern components
 
-### Staged locally (pending repo-creation quota)
+### Published (previously staged pending repo-creation quota)
 
-SigmaOS-sec-audit, SigmaOS-dkms, SigmaOS-live-media, SigmaOS-ports,
-SigmaOS-wiki-hub, SigmaOS-local-ai, SigmaOS-speedtest, SigmaOS-site,
-SigmaOS-mac-support, SigmaOS-shell-config, SigmaOS-omarchy-mac-pkgs
+All formerly staged repos are now live on GitHub: SigmaOS-sec-audit,
+SigmaOS-dkms, SigmaOS-live-media, SigmaOS-ports, SigmaOS-wiki-hub,
+SigmaOS-local-ai, SigmaOS-speedtest, SigmaOS-site, SigmaOS-mac-support,
+SigmaOS-shell-config, SigmaOS-mac-pkgs (formerly omarchy-mac-pkgs)
 
 See `docs/OMARCHY_INSPIRATION.md` for the full omacom→SigmaOS mapping and
 `docs/FUTURE_PLAN_DISTROS.md` for the Linux/BSD distro roadmap.
