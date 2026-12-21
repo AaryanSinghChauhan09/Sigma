@@ -173,6 +173,12 @@ theme-sync, cards, checkmate, herdr, aether.nvim, tte-go, omarchs, omareel, omas
 SigmaOS repo, `upstream` → omacom repo, `SIGMAOS_FORK.md`, rebranded README.
 `push-forks.sh` unshallows → creates → pushes (idempotent).
 
+> **Update 2026-12-21:** quota recovered; most staged forks are now live.
+> Remaining items (e.g. `omacon`, `omacalc`, `omawrite`, `omakub`, the
+> `omarchy-osaka-jade-theme` group) are queued in the autonomous fork
+> pipeline (`~/fork-master/todo.txt`, ~6.3k repos across all upstreams).
+> `SigmaOS-omarchy-mac-pkgs` was renamed to `SigmaOS-mac-pkgs`.
+
 Groups staged: apps (hype, signed, omawrite, omachee, omacon, omacut,
 omakub, omapager, omarchs, omareel, omasnap, omaterm, omacalc, omamac?),
 desktop/shell (ui, configurator, notification-center, port-forward,
