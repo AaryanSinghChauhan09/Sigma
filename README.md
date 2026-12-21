@@ -1,6 +1,6 @@
 # SigmaOS
 
-SigmaOS is an **Arch-based Linux distribution** built on the stock Linux kernel and official Arch packages, with an Omarchy-inspired pre-configured Hyprland desktop. It is not a custom-kernel project.
+SigmaOS is a Linux distribution shipped on two base tracks: an **Arch-based** edition built on the stock Linux kernel and official Arch packages with an Omarchy-inspired pre-configured Hyprland desktop, and a **Debian-based** edition (Debian trixie, APT, XFCE live image, d-i preseed installer). It is not a custom-kernel project.
 
 ## Repository Map
 
@@ -320,7 +320,7 @@ The scripts under `scripts/` in this repo are **experimental** and not the relea
 
 | Feature | SigmaOS |
 |---------|---------|
-| Base | Arch Linux packages |
+| Base | Arch Linux + Debian trixie (two tracks) |
 | ISO Build | archiso via `scripts/build-iso-container.sh` (Docker) |
 | Bootable ISO | ✅ Verified in QEMU (BIOS + UEFI) — see SigmaOS-ISO releases |
 | Installer | `scripts/install-sigmaos.sh` |
