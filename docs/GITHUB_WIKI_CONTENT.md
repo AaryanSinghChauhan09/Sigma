@@ -1,5 +1,16 @@
 # GitHub Wiki Content for Manual Migration
 
+> **STATUS (2026-12-21): migration prepared, one manual step remains.**
+> Wiki pages have been generated from the current `docs/` sources into a
+> local git repo at `sigmaos-work/Sigma.wiki/` (Home, Installation, API,
+> Development, Contributing, Testing, Security, FAQ, Troubleshooting,
+> Core-Library-Architecture, Repository-Restructuring, ISO-Build).
+> GitHub does not auto-create `Sigma.wiki.git` on push — create any page
+> once via https://github.com/AaryanSinghChauhan09/Sigma/wiki (the Wiki
+> tab), then run `git -C sigmaos-work/Sigma.wiki push -u origin master`.
+> The embedded content below is the ORIGINAL staging draft and is stale
+> (pre-two-track, pre-fleet-scale); do not publish it verbatim.
+
 This document contains the content for all GitHub Wiki pages that need to be created manually for the SigmaOS repository.
 
 ## Home.md
@@ -54,9 +65,9 @@ See [Installation](Installation.md) for detailed installation instructions.
 - **Config**: pacman.conf, sysctl, GRUB, KDE configs
 - **Scripts**: ISO build (improved), installer (improved), testing, pipeline
 
-## Important: SigmaOS is NOT Yet Bootable
+## Boot status
 
-SigmaOS has complete infrastructure but requires a **Linux system** to build and test the actual ISO. See [Installation](Installation.md) for detailed steps.
+SigmaOS ships bootable ISOs on two tracks (Arch `sigmaos-rolling`, Debian trixie `sigmaos-debian-rolling`) with `.iso.sha256` assets; the Debian track passes an unattended install→verify→SeaBIOS-boot e2e in CI. See [Installation](Installation.md).
 
 ## License
 

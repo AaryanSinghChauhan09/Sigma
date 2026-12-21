@@ -8,13 +8,13 @@ SigmaOS is a Linux distribution shipped on two base tracks: an **Arch-based** ed
 |---|---|---|
 | [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) | **The bootable system** — archiso profile, live desktop, installer, releases | Working |
 | This repo (`Sigma`) | Component registry & control plane — Rust system library, CLI tools, ISO build scripts | Working (library); tools vary |
-| `SigmaOS-*` (200 repos) | Individual components: desktop apps, themes, plugins, libraries | Mixed maturity |
+| `SigmaOS-*` (~1,950 repos) | Individual components: desktop apps, themes, plugins, libraries | Mixed maturity |
 
 **To try SigmaOS, use SigmaOS-ISO** — it owns the live image, installer, and release process:
 
 - **Download:** https://aaryansinghchauhan09.github.io/Sigma/download.html
 - **Releases:** https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/releases
-- **Latest verified ISO:** `sigmaos-desktop-2026.11.23-x86_64.iso` (BIOS + UEFI, QEMU-tested)
+- **Latest verified ISOs:** `sigmaos-desktop-2026.12.20-x86_64.iso` (+ `-secureboot` variant, Arch track) and `sigmaos-debian-amd64.hybrid.iso` (Debian trixie track) — both ship `.iso.sha256`/`.parts.sha256`; Debian track verified by unattended-install→boot e2e in CI
 
 ## What Is SigmaOS?
 
