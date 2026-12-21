@@ -20,8 +20,8 @@ list of tested VM configurations before expanding hardware promises.
 
 | Config | Status |
 |---|---|
-| QEMU + OVMF (UEFI), 2 vCPU, 2 GB RAM, 20 GB qcow2, virtio-gpu/bochs | target — must pass `sigmaos-test-iso full` |
-| QEMU + SeaBIOS, same specs | target — must pass |
+| QEMU + OVMF (UEFI), 2 vCPU, 2 GB RAM, 20 GB qcow2, virtio-gpu/bochs | passing — `qemu_firmware_boot.sh uefi` + `boot-smoke` workflow green; Debian-track install→verify→boot e2e green (run 50739144257) |
+| QEMU + SeaBIOS, same specs | passing — `qemu_firmware_boot.sh bios` + `boot-smoke` workflow green |
 | VirtualBox/VMware | planned — test after QEMU passes |
 
 ## Hardware support levels (honest labeling)
