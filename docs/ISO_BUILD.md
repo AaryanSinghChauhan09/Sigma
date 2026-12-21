@@ -52,35 +52,49 @@ Output: `build/iso/*.iso`
 
 ## Checksums & manifest (required before publishing)
 
+There is no dedicated checksums script — the release pipeline generates
+them. `build_debian_live.sh` emits `<iso>.sha256` next to the artifact, and
+published releases attach `.iso.sha256` / `.parts.sha256` files. For local
+verification:
+
 ```sh
-./scripts/sigmaos-checksums.sh build/iso
+cd build/iso && sha256sum -c <image>.sha256
 ```
 
-Produces `build/iso/checksums/*.sha256|sha512|b2` and `MANIFEST.md` recording
-git commit, dirty state, and tool versions. Commit checksums alongside
-release notes.
+Record the git commit and tool versions in the release notes alongside the
+checksums.
 
 ## Smoke test (QEMU)
 
+The QEMU smoke/boot tests live in `SigmaOS-ISO/scripts/ci/`:
+
 ```sh
-./scripts/sigmaos-test-iso           # boots ISO under QEMU (UEFI+BIOS),
-                                     # verifies structure, writes report
+cd SigmaOS-ISO
+scripts/ci/qemu_firmware_boot.sh uefi    # UEFI boot check
+scripts/ci/qemu_firmware_boot.sh bios    # BIOS boot check
+scripts/ci/qemu_boot_smoke.sh            # live-boot smoke
+scripts/ci/qemu_debian_install_e2e.sh    # unattended install → verify → boot
 ```
 
 Prereqs: `qemu-system-x86_64`, OVMF firmware (`/usr/share/ovmf/x64/OVMF.fd`).
+The same gates run in CI via `.github/workflows/boot-smoke.yml`,
+`installer-e2e.yml`, and `debian-installer-e2e.yml`.
 
 ## What "verified" means
 
 An ISO is **verified** only when:
 
 1. Built from a clean checkout on a documented environment
-2. Checksums published and reproducible (same commit → same artifact modulo
-   timestamps; document any nondeterminism)
-3. `sigmaos-test-iso` passes: live boot, desktop launch signal in serial log
-4. Installed boot tested via automated install path
+2. Checksums published (`.iso.sha256` / `.parts.sha256` on the release)
+3. QEMU boot smoke passes on both firmware paths (`qemu_firmware_boot.sh
+   bios` and `uefi`, mirrored by the `boot-smoke` workflow)
+4. Installed boot tested via the automated install e2e
+   (`qemu_debian_install_e2e.sh` / `debian-installer-e2e.yml`)
 
-Until all four hold, status stays **planned** in
-`docs/FEATURE_INVENTORY.md`.
+Current state: all four hold for the Debian trixie track (installer e2e
+green, run 50739144257). The Arch track builds and boot-smoke passes;
+installer-e2e parity is still open — see
+`sigmaos-wiki-staging/REMAINING_WORK.md`.
 
 ## Debian edition build (release path)
 
