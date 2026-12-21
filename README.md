@@ -246,9 +246,9 @@ sigmaos-update check                       # Check for updates
 
 ## Documentation
 
-- [Installation Guide](INSTALL.md) - ISO build and installation instructions
-- [Desktop Guide](DESKTOP.md) - Desktop environment setup
-- [Tools Guide](TOOLS.md) - System tools documentation
+- [Installation Guide](docs/INSTALLATION.md) - ISO build and installation instructions
+- [Architecture](docs/ARCHITECTURE.md) - System architecture and component overview
+- [Development](docs/DEVELOPMENT.md) - Building and contributing to SigmaOS
 
 ## Architecture
 
