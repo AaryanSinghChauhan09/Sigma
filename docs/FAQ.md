@@ -81,11 +81,11 @@ let report = auditor.audit_codebase("/path/to/code")?;
 
 ### Will SigmaOS have multiple repositories?
 
-Yes, there is a comprehensive plan to split SigmaOS into 50+ modular repositories. See [Repository Restructuring Plan](REPOSITORY_RESTRUCTURING_PLAN.md).
+Yes, there is a comprehensive plan to split SigmaOS into 50+ modular repositories. See [Repository Restructuring Plan](../REPOSITORY_RESTRUCTURING_PLAN.md).
 
 ### Will documentation be moved to GitHub Wiki?
 
-Yes, there is a plan to migrate all documentation to GitHub Wikis. See [Wiki Migration Plan](WIKI_MIGRATION_PLAN.md).
+Yes, there is a plan to migrate all documentation to GitHub Wikis. See [Wiki Migration Plan](../WIKI_MIGRATION_PLAN.md).
 
 ## Support
 

@@ -52,3 +52,8 @@ This is the master instruction file for all AI agents operating across SigmaOS r
 - **No `TODO` or `FIXME` comments** without an explicit tracking issue reference.
 - Handle errors explicitly (`Result<T, E>` with `thiserror`); fail fast on invalid state.
 - Leave the codebase cleaner than you found it (Boy Scout Rule).
+
+## Repository Skill
+
+- Also load `~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md` (universal rules for all SigmaOS repos).
+- Also load `~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md` (extended engineering principles and competitor gap analysis).

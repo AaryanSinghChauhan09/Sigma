@@ -166,7 +166,7 @@ sudo systemctl enable systemd-timesyncd
 
 ### 3. Install Desktop Environment
 
-See [Desktop Guide](DESKTOP.md) for desktop environment installation.
+See [ISO Build](ISO_BUILD.md) for building the desktop ISO.
 
 ## Troubleshooting
 
