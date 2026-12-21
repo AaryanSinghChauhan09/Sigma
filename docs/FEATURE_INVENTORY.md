@@ -23,8 +23,8 @@ SigmaOS-vs-Omarchy plan (docs/SIGMAOS_VS_OMARCHY_PLAN.md).
 | Feature | Status | Evidence / notes |
 |---|---|---|
 | ISO build scripts (5 variants) | implemented | `scripts/build-iso*.sh`; archiso variant preferred |
-| Bootable ISO artifact | planned | Not yet built end-to-end; requires Arch Linux build host |
-| UEFI + BIOS boot | planned | QEMU smoke test script exists (`scripts/sigmaos-test-iso`) |
+| Bootable ISO artifact | **verified** | Published releases: `sigmaos-rolling` (Arch) and `sigmaos-debian-rolling` (Debian trixie hybrid ISO + `.iso.sha256`) on `SigmaOS-ISO` |
+| UEFI + BIOS boot | implemented | `scripts/ci/qemu_firmware_boot.sh` supports `bios\|uefi\|both`; Debian-track unattended install → LVM root detect → kernel/initrd verify → GRUB serial patch → **SeaBIOS installed-disk boot** all green in CI (run 50739144257); installer e2e also exercises the OVMF/UEFI path (`qemu_installer_e2e.sh`) |
 | Installer (`install-sigmaos.sh`) | implemented | Text-based; dry-run validation pending on real media |
 | First-boot service/config | implemented | `config/sigmaos-*.service`, `live-config.sh` |
 
@@ -50,13 +50,14 @@ SigmaOS-vs-Omarchy plan (docs/SIGMAOS_VS_OMARCHY_PLAN.md).
 
 | Area | Status |
 |---|---|
-| ~30 pushed component repos | implemented (scaffolds) — domain code deepening in progress |
-| 12 staged locally | pending repo-creation quota |
-| Per-repo wikis | pending manual wiki init |
+| Component repos | ~1,950 live GitHub repos under `AaryanSinghChauhan09` (registry: `SigmaOS-meta/COMPONENTS.toml`, ~4,300 declarations) |
+| Per-repo wikis | generated fleet-wide (`generate_component_wiki.py`); `SigmaOS.wiki` mirrors them |
 
 ## Known gaps vs plan Phase 1
 
-- [ ] ISO built from clean environment with published checksums
-- [ ] QEMU smoke tests run against a real ISO artifact
+- [x] ISO built from clean environment with published checksums (`sigmaos-debian-rolling` ships `.iso.sha256`; split `.part` assets on the Arch track)
+- [x] QEMU smoke tests run against a real ISO artifact (Debian Installer E2E green in CI)
 - [x] Compositor ambiguity resolved — Hyprland ships, custom compositor research-only (`docs/COMPOSITOR_DECISION.md`)
-- [ ] Component/repo counts reconciled in README
+- [x] Component/repo counts reconciled — registry audit reports 0 unregistered live repos
+- [ ] Physical-hardware validation (bare-metal install/boot on real UEFI + BIOS machines)
+- [ ] Arch-track (`sigmaos-rolling`) end-to-end install e2e parity with the Debian track
