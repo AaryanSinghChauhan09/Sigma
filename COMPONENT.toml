@@ -3,6 +3,7 @@ name = "Sigma"
 tier = 0
 stability = "beta"
 language = "rust"
+license = "GPL-3.0-or-later"
 description = "Sovereign baseline substrate for the SigmaOS ecosystem"
 upstream = []
 
