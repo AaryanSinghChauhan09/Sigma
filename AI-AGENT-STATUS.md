@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** Sigma
 - **Description:** Sovereign baseline substrate for the SigmaOS ecosystem
-- **Implementation:** Rust — 185 source file(s), ~31465 LOC + 19 shell script(s), ~2925 LOC
+- **Implementation:** Rust — 185 source file(s), ~31465 LOC + 20 shell script(s), ~3003 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 3
-- **Last commit:** ci: add least-privilege permissions (contents: read) (2026-12-22)
+- **Last commit:** fix: align sigmaos-cli license with repo GPL-3.0-or-later (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
@@ -19,7 +19,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Origin:** https://github.com/AaryanSinghChauhan09/Sigma.git
 - **Unpushed commits:** 0
 - **Registry:** NOT in COMPONENTS.toml
-- **Interconnect:** **MISSING** `tools-sigmaos.sh`
+- **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** substrate_core
 - **Depends on:** —
 
