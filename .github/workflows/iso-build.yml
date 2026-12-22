@@ -9,6 +9,9 @@ on:
     paths: ['scripts/**', 'config/**', 'packages/**', 'archiso-profiles/**', '.github/workflows/iso-build.yml']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-iso:
     runs-on: ubuntu-latest
