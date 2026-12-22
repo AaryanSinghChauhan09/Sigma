@@ -3,7 +3,7 @@ name = "sigmaos-cli"
 version = "0.5.0"
 edition = "2021"
 description = "SigmaOS command-line interface"
-license = "MIT"
+license = "GPL-3.0-or-later"
 
 [[bin]]
 name = "sigmaos"
