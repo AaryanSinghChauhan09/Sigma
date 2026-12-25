@@ -5,6 +5,7 @@ edition = "2021"
 authors = ["Aaryan Singh Chauhan <aaryan.singh.chauhan.09@gmail.com>"]
 description = "SigmaOS System Foundation — comprehensive system library with memory, network, security, filesystem, power, and monitoring modules"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/Sigma"
 
 [workspace]
 members = [".", "cli"]
