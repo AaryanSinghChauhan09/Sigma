@@ -1,0 +1,9 @@
+sigma-system (0.5.0-1) unstable; urgency=medium
+
+  * Initial Debian packaging for SigmaOS system foundation.
+  * Add debian-compat build target alongside existing Arch/ISO path.
+  * Add packages/debian/ with control, rules, postinst, prerm.
+  * Add scripts/build-debian-iso.sh for live-build Debian variant.
+  * Add .github/workflows/debian-build.yml CI workflow.
+
+ -- Aaryan Singh Chauhan <aaryansinghchauhan090305@gmail.com>  Sat, 06 Dec 2026 00:00:00 +0000

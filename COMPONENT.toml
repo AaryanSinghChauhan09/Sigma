@@ -1,16 +1,21 @@
 [component]
-name = "Sigma"
-tier = 0
-stability = "beta"
-language = "rust"
+name        = "Sigma"
+tier        = 0
+stability   = "beta"
+language    = "rust"
 description = "Sovereign baseline substrate for the SigmaOS ecosystem"
-upstream = []
+upstream    = []
 
 [contract]
-provides = ["substrate_core"]
+provides   = ["substrate_core"]
 depends_on = []
 
+[targets]
+arch   = { package_manager = "pacman", init = "systemd", status = "active"   }
+debian = { package_manager = "apt",    init = "systemd", status = "active",
+           suite = "bookworm", packaging = "packages/debian/" }
+
 [maturity]
-status = "Implemented"
-test_evidence = "cargo test --offline: 104+ passed; CLI builds cleanly"
-next_milestone = "Desktop environment integration with Hyprland/Quickshell"
+status         = "Implemented"
+test_evidence  = "cargo test --offline: 104+ passed; CLI builds cleanly; Debian CI added"
+next_milestone = "Desktop environment integration with Hyprland/Quickshell + Debian live ISO"

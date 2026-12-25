@@ -1,0 +1,36 @@
+Source: sigma-system
+Section: admin
+Priority: optional
+Maintainer: Aaryan Singh Chauhan <aaryansinghchauhan090305@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               cargo,
+               rustc (>= 1.75),
+               libssl-dev,
+               pkg-config
+Standards-Version: 4.6.2
+Homepage: https://github.com/AaryanSinghChauhan09/Sigma
+Vcs-Git: https://github.com/AaryanSinghChauhan09/Sigma.git
+Vcs-Browser: https://github.com/AaryanSinghChauhan09/Sigma
+
+Package: sigma-system
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+         systemd,
+         network-manager,
+         pulseaudio | pipewire-pulse,
+         xdg-utils,
+         dbus
+Recommends: sigma-cli
+Suggests: sigma-desktop
+Description: SigmaOS system foundation library
+ SigmaOS is a modular Linux distribution focused on security, privacy,
+ and desktop experience. This package provides the core system library
+ including memory, network, security, filesystem, power, and monitoring
+ modules built in Rust.
+
+Package: sigma-cli
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, sigma-system (= ${binary:Version})
+Description: SigmaOS command-line interface
+ The SigmaOS CLI exposes desktop, power, audio, backup, security,
+ theme, update, and user management subcommands for all major subsystems.

@@ -1,0 +1,32 @@
+#!/bin/sh
+# SigmaOS post-installation script
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -e
+
+case "$1" in
+    configure)
+        # Reload systemd and enable sigma-system service
+        if [ -d /run/systemd/system ]; then
+            systemctl daemon-reload || true
+            systemctl enable sigma-system.service || true
+        fi
+
+        # Create sigma config directory if absent
+        install -dm755 /etc/sigma
+
+        # Create sigma runtime directory
+        install -dm755 /var/lib/sigma
+        install -dm755 /var/log/sigma
+
+        echo "SigmaOS system installed successfully."
+        ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+    *)
+        echo "postinst called with unknown argument '$1'" >&2
+        exit 1
+        ;;
+esac
+
+#DEBHELPER#
+exit 0

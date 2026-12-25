@@ -1,0 +1,71 @@
+# SigmaOS Debian compatibility configuration
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This file is loaded at runtime when SigmaOS detects a Debian-based host.
+# It maps SigmaOS subsystem names to their Debian equivalents and enables
+# the debian-compat feature set.
+
+[distro]
+variant        = "debian"
+suite          = "bookworm"           # Debian 12
+package_manager = "apt"
+init_system    = "systemd"
+
+[package_manager]
+install   = ["apt-get", "install", "-y"]
+remove    = ["apt-get", "remove", "-y"]
+update    = ["apt-get", "update"]
+upgrade   = ["apt-get", "dist-upgrade", "-y"]
+search    = ["apt-cache", "search"]
+query     = ["dpkg", "-l"]
+
+[service_manager]
+start   = ["systemctl", "start"]
+stop    = ["systemctl", "stop"]
+enable  = ["systemctl", "enable"]
+disable = ["systemctl", "disable"]
+status  = ["systemctl", "status"]
+
+[audio]
+# PipeWire is preferred; fall back to PulseAudio
+backends = ["pipewire-pulse", "pulseaudio"]
+cli_volume = ["pactl", "set-sink-volume", "@DEFAULT_SINK@"]
+
+[network]
+manager   = "NetworkManager"
+cli_tool  = "nmcli"
+wifi_tool = "iwd"
+
+[display]
+server       = "wayland"             # preferred; X11 fallback via xwayland
+compositor   = "unset"               # set to hyprland/sway/mutter at install
+session_type = "wayland"
+
+[paths]
+config_dir   = "/etc/sigma"
+data_dir     = "/var/lib/sigma"
+log_dir      = "/var/log/sigma"
+systemd_units = "/lib/systemd/system"
+
+[features]
+# Debian-specific features enabled
+apt_integration      = true
+deb_packaging        = true
+apparmor             = true
+unattended_upgrades  = false          # opt-in only
+live_iso_build       = true
+
+# Features present in Arch build, adapted for Debian
+pacman_compat        = false          # Arch-only; disabled on Debian
+aur_support          = false          # Arch-only; disabled on Debian
+
+[gaps]
+# Tracks known feature gaps vs stock Debian 12 desktop — close each with
+# a tracking issue reference per AGENTS.md rule 8.
+# Format: feature = "status | issue"
+network_manager_ui   = "partial | https://github.com/AaryanSinghChauhan09/Sigma/issues"
+update_notifier      = "stub    | https://github.com/AaryanSinghChauhan09/Sigma/issues"
+software_center      = "planned | https://github.com/AaryanSinghChauhan09/Sigma/issues"
+accessibility_tools  = "planned | https://github.com/AaryanSinghChauhan09/Sigma/issues"
+locale_timezone_ui   = "partial | https://github.com/AaryanSinghChauhan09/Sigma/issues"
+printer_support      = "planned | https://github.com/AaryanSinghChauhan09/Sigma/issues"

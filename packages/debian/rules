@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+# SigmaOS Debian build rules
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+export DH_VERBOSE = 1
+export CARGO_HOME = $(CURDIR)/debian/cargo-home
+
+%:
+	dh $@ --buildsystem=cargo
+
+override_dh_auto_build:
+	cargo build --release --locked --workspace
+
+override_dh_auto_test:
+	cargo test --locked --workspace
+
+override_dh_auto_install:
+	install -Dm755 target/release/sigma-cli \
+		$(DESTDIR)/usr/bin/sigma
+	install -Dm644 config/sigma.toml \
+		$(DESTDIR)/etc/sigma/sigma.toml || true
+	install -Dm644 config/systemd/sigma-system.service \
+		$(DESTDIR)/lib/systemd/system/sigma-system.service || true
+
+override_dh_installsystemd:
+	dh_installsystemd --name=sigma-system

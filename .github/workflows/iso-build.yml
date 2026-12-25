@@ -1,18 +1,33 @@
-# SigmaOS ISO build + smoke test (Phase-1 baseline)
-# Builds the archiso profile inside an Arch container on ubuntu runners,
-# then runs rootless ISO verification. QEMU boot test runs when KVM/OVMF
-# is available; otherwise verification-only with a clear skip note.
+# SigmaOS ISO build + smoke test
+# Builds the Arch-based ISO profile and optionally the Debian live image.
+# SPDX-License-Identifier: GPL-3.0-or-later
 name: iso-build
+
 on:
   push:
-    branches: [main]
-    paths: ['scripts/**', 'config/**', 'packages/**', 'archiso-profiles/**', '.github/workflows/iso-build.yml']
+    branches: [main, debian-compat]
+    paths:
+      - 'scripts/**'
+      - 'config/**'
+      - 'packages/**'
+      - 'archiso-profiles/**'
+      - '.github/workflows/iso-build.yml'
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'ISO target to build'
+        required: false
+        default: 'arch'
+        type: choice
+        options: [arch, debian, both]
 
 jobs:
-  build-iso:
+  # ── Arch ISO (existing path, unchanged) ──────────────────────────────────
+  build-arch-iso:
+    name: Build Arch ISO
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'arch' || inputs.target == 'both' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -21,9 +36,9 @@ jobs:
 
       - name: Collect ISO artifacts
         run: |
-          mkdir -p iso-out
-          find build -name '*.iso' -exec cp {} iso-out/ \; 2>/dev/null || true
-          find build -name '*.sha256' -exec cp {} iso-out/ \; 2>/dev/null || true
+          mkdir -p iso-out/arch
+          find build -name '*.iso' -exec cp {} iso-out/arch/ \; 2>/dev/null || true
+          find build -name '*.sha256' -exec cp {} iso-out/arch/ \; 2>/dev/null || true
 
       - name: Verify ISO structure (rootless)
         run: |
@@ -32,13 +47,33 @@ jobs:
             ISO_PATH="$ISO" ./scripts/sigmaos-test-iso verify
             ISO_PATH="$ISO" ./scripts/sigmaos-test-iso checksums || true
           else
-            echo "::warning::No ISO produced — verify-only run skipped"
+            echo "::warning::No Arch ISO produced — verify-only run skipped"
           fi
 
-      - name: Upload ISO artifact
+      - name: Upload Arch ISO artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sigmaos-iso
-          path: iso-out/
+          name: sigmaos-arch-iso
+          path: iso-out/arch/
           retention-days: 14
           if-no-files-found: warn
+
+  # ── Debian ISO (new live-build path) ──────────────────────────────────────
+  build-debian-iso:
+    name: Build Debian ISO (lint only in CI)
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'debian' || inputs.target == 'both' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: Shellcheck Debian ISO script
+        run: shellcheck scripts/build-debian-iso.sh
+
+      - name: Verify live-build availability note
+        run: |
+          echo "::notice::Full Debian ISO build requires a privileged runner with live-build installed."
+          echo "::notice::Run locally with: sudo SIGMA_SUITE=bookworm ./scripts/build-debian-iso.sh"
+          echo "Debian ISO script validated (lint only)."
